@@ -30,8 +30,8 @@
 
 Summary:	HP printer/all-in-one driver infrastructure
 Name:		hplip
-Version:	3.26.6
-Release:	3
+Version:	3.26.10
+Release:	1
 License:	GPLv2+ and MIT
 Group:		System/Printing
 Url:		https://developers.hp.com/hp-linux-imaging-and-printing
@@ -108,7 +108,8 @@ Patch144:	https://src.fedoraproject.org/rpms/hplip/raw/rawhide/f/hplip-missing-d
 Patch145:	https://src.fedoraproject.org/rpms/hplip/raw/rawhide/f/hplip-model-mismatch.patch
 Patch146:	https://src.fedoraproject.org/rpms/hplip/raw/rawhide/f/hplip-unicodeerror.patch
 Patch147:	https://src.fedoraproject.org/rpms/hplip/raw/rawhide/f/hplip-fix-Wreturn-type-warning.patch
-Patch148:	https://src.fedoraproject.org/rpms/hplip/raw/rawhide/f/hplip-configure-python.patch
+# 3.26.10 saves/restores CFLAGS and finds Python.h via sysconfig
+#Patch148:	https://src.fedoraproject.org/rpms/hplip/raw/rawhide/f/hplip-configure-python.patch
 Patch149:	https://src.fedoraproject.org/rpms/hplip/raw/rawhide/f/hplip-dialog-infinite-loop.patch
 Patch150:	https://src.fedoraproject.org/rpms/hplip/raw/rawhide/f/hplip-find-driver.patch
 Patch151:	https://src.fedoraproject.org/rpms/hplip/raw/rawhide/f/hplip-clean-ldl.patch
@@ -123,21 +124,24 @@ Patch158:	https://src.fedoraproject.org/rpms/hplip/raw/rawhide/f/hplip-plugin-ud
 Patch160:	https://src.fedoraproject.org/rpms/hplip/raw/rawhide/f/hplip-no-libhpmud-libm-warnings.patch
 Patch161:	https://src.fedoraproject.org/rpms/hplip/raw/rawhide/f/hplip-fedora-gui.patch
 # C99 / modern compiler / Python fixes from Fedora (3.25.x/3.26.x)
-Patch162:	hplip-pserror-c99.patch
-Patch163:	hplip-scan-hpaio-include.patch
-Patch164:	hplip-scan-orblite-c99.patch
+# implicit int and orblite prototypes/dlfcn.h landed upstream in 3.26.10
+#Patch162:	hplip-pserror-c99.patch
+#Patch163:	hplip-scan-hpaio-include.patch
+#Patch164:	hplip-scan-orblite-c99.patch
 Patch165:	hplip-pcardext-disable.patch
 Patch166:	hplip-sclpml-strcasestr.patch
 Patch167:	hplip-fix-parsing-lpstat.patch
 Patch168:	hplip-plugin-curl.patch
 Patch169:	hplip-use-raw-strings.patch
-Patch170:	hplip-hpaio-gcc14.patch
-Patch171:	hplip-gcc15-stdc23.patch
+# gcc14 const casts and ledm bb_is_paper_in_adf() prototype landed upstream
+#Patch170:	hplip-hpaio-gcc14.patch
+#Patch171:	hplip-gcc15-stdc23.patch
 Patch172:	hplip-format-qdatetime.patch
 Patch173:	hplip-no-urlopener.patch
 Patch174:	hplip-scan-size.patch
 Patch175:	hplip-plugin-stdout.patch
-Patch176:	hplip-curl-fallback.patch
+# 3.26.10 scrapes the plugins page; curl -f is in hplip-plugin-curl.patch
+#Patch176:	hplip-curl-fallback.patch
 # Overflow checks landed upstream in 3.26.6
 #Patch177:	hplip-CVE-2026-8631-osh.patch
 
@@ -160,7 +164,8 @@ Patch302:	hplip-CVE-2013-4325.patch
 Patch303:	hplip-3.17.11-hp-systray-dont-start-in-KDE.patch
 
 # OMV
-Patch400:	hplip-3.22.10-python-3.11.patch
+# pcardext is already a Python 3 module (PyInit_pcardext)
+#Patch400:	hplip-3.22.10-python-3.11.patch
 Patch401:	hplip-3.22.10-distrorecognition.patch
 Patch403:	hplip-DESTDIR.patch
 

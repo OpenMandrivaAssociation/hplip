@@ -26,10 +26,10 @@ diff -up hplip-3.25.2/io/hpmud/hpmud.c.covscan hplip-3.25.2/io/hpmud/hpmud.c
 diff -up hplip-3.25.2/io/hpmud/jd.c.covscan hplip-3.25.2/io/hpmud/jd.c
 --- hplip-3.25.2/io/hpmud/jd.c.covscan	2025-02-27 13:12:29.000000000 +0100
 +++ hplip-3.25.2/io/hpmud/jd.c	2025-04-11 10:21:58.035328288 +0200
-@@ -31,6 +31,7 @@
- #endif
+@@ -32,6 +32,7 @@
  
  #include <signal.h>
+ #include <unistd.h>
 +#include <stdlib.h>
  #include "hpmud.h"
  #include "hpmudi.h"
@@ -222,17 +222,6 @@ diff -up hplip-3.25.2/scan/sane/escl.c.covscan hplip-3.25.2/scan/sane/escl.c
 +    BUG_SCAN("invalid sane_close\n");
      return;
    }
- 
-diff -up hplip-3.25.2/scan/sane/http.c.covscan hplip-3.25.2/scan/sane/http.c
---- hplip-3.25.2/scan/sane/http.c.covscan	2025-02-27 13:12:29.000000000 +0100
-+++ hplip-3.25.2/scan/sane/http.c	2025-04-11 10:21:58.037859247 +0200
-@@ -36,6 +36,7 @@
- #include <string.h>
- #include <syslog.h>
- #include <ctype.h>
-+#include <unistd.h>
- #include "hpmud.h"
- #include "http.h"
  
 diff -up hplip-3.25.2/scan/sane/io.c.covscan hplip-3.25.2/scan/sane/io.c
 --- hplip-3.25.2/scan/sane/io.c.covscan	2025-02-27 13:12:29.000000000 +0100
